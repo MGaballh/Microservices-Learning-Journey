@@ -15,25 +15,19 @@ public class NotificationConsumer {
     public void receiveMessage(Message message, Channel channel)
             throws IOException {
 
-        long deliveryTag =
-                message.getMessageProperties().getDeliveryTag();
-
         String body = new String(
                 message.getBody(),
                 StandardCharsets.UTF_8
         );
 
-        try {
-            System.out.println("Message Received: " + body);
-            if (body.contains("fail")) {
-                throw new RuntimeException("Simulated processing failure");
-            }
-            channel.basicAck(deliveryTag, false);
+        System.out.println("Message Received: " + body);
 
-        } catch (Exception e) {
-            System.err.println("Message processing failed: " + e.getMessage());
-
-            channel.basicNack(deliveryTag, false, true);
+        if (body.contains("fail")) {
+            throw new RuntimeException(
+                    "Simulated processing failure"
+            );
         }
+
+        System.out.println("Message processed successfully!");
     }
 }
